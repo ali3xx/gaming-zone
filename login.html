@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الدخول | GAMING ZONE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" style="max-width:400px; margin-top:100px;">
+        <div class="game-ui-box">
+            <h2 id="title">إنشاء حساب</h2>
+            <input type="text" id="u" placeholder="اسم المستخدم" style="width:100%; padding:10px; margin:10px 0; background:#0b091a; color:white; border:1px solid #2d3436;">
+            <input type="password" id="p" placeholder="كلمة السر" style="width:100%; padding:10px; margin:10px 0; background:#0b091a; color:white; border:1px solid #2d3436;">
+            <button onclick="auth()" class="btn btn-register" style="width:100%;">انطلق</button>
+            <p onclick="toggle()" style="margin-top:15px; cursor:pointer; color:gray;">تبديل بين دخول / تسجيل</p>
+        </div>
+    </div>
+    <script>
+        let mode = "reg";
+        function toggle() { mode = (mode === "reg") ? "log" : "reg"; document.getElementById('title').innerText = (mode === "reg") ? "إنشاء حساب" : "تسجيل الدخول"; }
+        function auth() {
+            const u = document.getElementById('u').value, p = document.getElementById('p').value;
+            if(mode === "reg") {
+                if(localStorage.getItem(u)) return alert("موجود مسبقاً");
+                localStorage.setItem(u, JSON.stringify({username: u, password: p, balance: 100}));
+                localStorage.setItem('currentUser', u);
+                window.location.href="index.html";
+            } else {
+                const data = JSON.parse(localStorage.getItem(u));
+                if(data && data.password === p) { localStorage.setItem('currentUser', u); window.location.href="index.html"; }
+                else alert("خطأ!");
+            }
+        }
+    </script>
+</body>
+</html>

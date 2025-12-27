@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Lucky Dice | توقع النرد</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div id="gameBalanceBar" style="background: #1e1e2f; padding: 10px; border-radius: 10px; margin-top: 20px; border: 1px solid #ff4757; text-align: center;">
+            <span style="color: #a4b0be;">رصيدك الحالي: </span>
+            <span id="liveBalance" style="color: #2ecc71; font-weight: bold;">0</span> 💰
+        </div>
+
+        <div class="game-ui-box">
+            <h2><i class="fas fa-dice"></i> توقع النرد</h2>
+            <div id="diceDisplay" style="font-size: 80px; color: #ff4757; margin: 20px 0;"><i class="fas fa-dice-one"></i></div>
+            
+            <div class="controls">
+                <input type="number" id="bet" placeholder="مبلغ الرهان" style="padding:10px; border-radius:5px; border:none; width:150px;">
+                <div style="margin: 20px 0;">
+                    <label style="margin-left:10px;"><input type="radio" name="guess" value="low" checked> أقل من 3</label>
+                    <label><input type="radio" name="guess" value="high"> أكثر من 3</label>
+                </div>
+                <button onclick="rollDice()" class="btn btn-register">ارمي النرد</button>
+            </div>
+            <br><a href="index.html" style="color:gray;">العودة للرئيسية</a>
+        </div>
+    </div>
+
+    <script>
+        const user = localStorage.getItem('currentUser');
+        let data = JSON.parse(localStorage.getItem(user));
+        if(user) document.getElementById('liveBalance').innerText = data.balance;
+
+        function rollDice() {
+            const bet = parseInt(document.getElementById('bet').value);
+            const guess = document.querySelector('input[name="guess"]:checked').value;
+            if(!user || isNaN(bet) || bet > data.balance || bet <= 0) return alert("خطأ في الرصيد أو الرهان");
+
+            data.balance -= bet; updateUI();
+            
+            const icons = ['fa-dice-one','fa-dice-two','fa-dice-three','fa-dice-four','fa-dice-five','fa-dice-six'];
+            let count = 0;
+            let finalResult;
+
+            const anim = setInterval(() => {
+                finalResult = Math.floor(Math.random() * 6) + 1;
+                document.getElementById('diceDisplay').innerHTML = `<i class="fas ${icons[finalResult-1]}"></i>`;
+                count++;
+                if(count > 10) {
+                    clearInterval(anim);
+                    checkWin(finalResult, guess, bet);
+                }
+            }, 100);
+        }
+
+        function checkWin(res, guess, bet) {
+            let win = false;
+            if(guess === "low" && res < 3) win = true;
+            if(guess === "high" && res > 3) win = true;
+
+            if(win) {
+                const prize = bet * 2;
+                data.balance += prize;
+                alert("مبروك! النتيجة كانت " + res + " وربحت " + prize);
+            } else {
+                alert("للأسف! النتيجة كانت " + res + " وخسرت الرهان");
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            localStorage.setItem(user, JSON.stringify(data));
+            document.getElementById('liveBalance').innerText = data.balance;
+        }
+    </script>
+</body>
+</html>

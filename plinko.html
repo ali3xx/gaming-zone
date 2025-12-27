@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Plinko Drop | تحدي السلال</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .plinko-container { background:#080814; height:400px; position:relative; overflow:hidden; border:2px solid #2d3436; }
+        .ball { width:15px; height:15px; background:#ff4757; border-radius:50%; position:absolute; top:0; left:50%; transition: top 1.5s ease-in, left 1.5s ease-out; }
+        .slots { display:flex; justify-content:space-around; position:absolute; bottom:0; width:100%; }
+        .slot { width:18%; background:#1e1e2f; border:1px solid #ff4757; text-align:center; padding:5px; font-size:12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="gameBalanceBar" style="background: #1e1e2f; padding: 10px; border-radius: 10px; margin-top: 20px; border: 1px solid #2ecc71; text-align: center;">
+            <span id="liveBalance" style="color: #2ecc71; font-weight: bold;">0</span> 💰
+        </div>
+        <div class="game-ui-box">
+            <h2>Plinko Drop</h2>
+            <input type="number" id="bet" placeholder="الرهان" style="padding:10px; margin-bottom:10px;">
+            <div class="plinko-container" id="board">
+                <div class="slots">
+                    <div class="slot">0x (خسارة)</div>
+                    <div class="slot">2x (ربح)</div>
+                    <div class="slot">0x (خسارة)</div>
+                    <div class="slot">2x (ربح)</div>
+                    <div class="slot">0x (خسارة)</div>
+                </div>
+            </div>
+            <button onclick="drop()" class="btn btn-register">إسقاط الكرة</button>
+            <br><a href="index.html" style="color:gray;">العودة</a>
+        </div>
+    </div>
+    <script>
+        const user = localStorage.getItem('currentUser');
+        let data = JSON.parse(localStorage.getItem(user));
+        if(user) document.getElementById('liveBalance').innerText = data.balance;
+
+        function drop() {
+            const bet = parseInt(document.getElementById('bet').value);
+            if(!user || bet > data.balance || bet <= 0) return alert("خطأ!");
+
+            data.balance -= bet; updateUI();
+            const ball = document.createElement('div');
+            ball.className = 'ball';
+            document.getElementById('board').appendChild(ball);
+
+            const randomX = Math.floor(Math.random() * 80) + 10;
+            setTimeout(() => {
+                ball.style.top = '380px';
+                ball.style.left = randomX + '%';
+            }, 100);
+
+            setTimeout(() => {
+                if(randomX > 20 && randomX < 40 || randomX > 60 && randomX < 80) {
+                    data.balance += bet * 2;
+                    alert("وقعت في سلة الربح! ربحت " + (bet*2));
+                } else {
+                    alert("خسرت الرهان!");
+                }
+                ball.remove(); updateUI();
+            }, 1600);
+        }
+        function updateUI() {
+            localStorage.setItem(user, JSON.stringify(data));
+            document.getElementById('liveBalance').innerText = data.balance;
+        }
+    </script>
+</body>
+</html>

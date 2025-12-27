@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>GAMING ZONE | المنصة الاحترافية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-container">
+        <div class="logo">GAMING<span>ZONE</span></div>
+        <div id="userArea" class="auth-buttons">
+            <a href="login.html" class="btn btn-register">دخول / تسجيل</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>أفضل منصة ألعاب رقمية بتجربة احترافية</h1>
+        <p>سرعة، أمان، ومكافآت يومية. سجل الآن واحصل على 100 نقطة!</p>
+    </div>
+</section>
+
+<section class="features" style="padding: 50px 0; background: #161625;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
+        <div class="feature-card">
+            <i class="fas fa-bolt" style="font-size: 30px; color: #ff4757;"></i>
+            <h3>سرعة الأداء</h3>
+            <p>معالجة فورية للرهانات والنتائج.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-shield-alt" style="font-size: 30px; color: #ff4757;"></i>
+            <h3>أمان تام</h3>
+            <p>تشفير كامل لبيانات حسابك ونقاطك.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-headset" style="font-size: 30px; color: #ff4757;"></i>
+            <h3>دعم فني</h3>
+            <p>متواجدون لخدمتك على مدار الساعة.</p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="games-grid" id="games">
+        <div class="game-card">
+            <div class="game-img"><i class="fas fa-dice"></i></div>
+            <h3>Lucky Dice</h3>
+            <p>توقع نتيجة النرد</p>
+            <a href="dice.html" class="btn btn-register" style="display:block; margin-top:15px;">العب الآن</a>
+        </div>
+        <div class="game-card">
+            <div class="game-img"><i class="fas fa-rocket"></i></div>
+            <h3>Crash Speed</h3>
+            <p>المدفعية المتفجرة</p>
+            <a href="crash.html" class="btn btn-register" style="display:block; margin-top:15px;">العب الآن</a>
+        </div>
+        <div class="game-card">
+            <div class="game-img"><i class="fas fa-dharmachakra"></i></div>
+            <h3>Rust Roulette</h3>
+            <p>روليت الحظ والرهان</p>
+            <a href="roulette.html" class="btn btn-register" style="display:block; margin-top:15px;">العب الآن</a>
+        </div>
+        <div class="game-card">
+            <div class="game-img"><i class="fas fa-tint"></i></div>
+            <h3>Plinko Drop</h3>
+            <p>تحدي السلال</p>
+            <a href="plinko.html" class="btn btn-register" style="display:block; margin-top:15px;">العب الآن</a>
+        </div>
+    </div>
+</div>
+
+<footer style="background: #080814; padding: 40px 0; border-top: 1px solid #2d3436; text-align: center;">
+    <div class="container">
+        <p style="margin-bottom: 20px;">للحصول على الدعم الفني:</p>
+        <a href="https://instagram.com/010.0.0" target="_blank" style="text-decoration:none; background:#e1306c; color:white; padding:10px 20px; border-radius:50px; display:inline-flex; align-items:center; gap:10px;">
+            <i class="fab fa-instagram" style="font-size:20px;"></i> Instagram: 010.0.0
+        </a>
+        <p style="margin-top:30px; color:gray; font-size:0.8rem;">جميع الحقوق محفوظة © 2025 - GAMING ZONE</p>
+    </div>
+</footer>
+
+<script>
+    const user = localStorage.getItem('currentUser');
+    if(user) {
+        const data = JSON.parse(localStorage.getItem(user));
+        document.getElementById('userArea').innerHTML = `
+            <span style="color:#2ecc71; font-weight:bold;">💰 ${data.balance}</span>
+            <span style="margin:0 15px;">👤 ${data.username}</span>
+            <button onclick="localStorage.removeItem('currentUser'); location.reload();" class="btn" style="background:#4b4b4b; color:white;">خروج</button>
+        `;
+    }
+</script>
+</body>
+</html>

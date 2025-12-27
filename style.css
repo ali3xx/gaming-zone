@@ -1,0 +1,64 @@
+/* الإعدادات العامة والخطوط */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
+:root {
+    --primary-color: #ff4757;
+    --bg-dark: #0b091a;
+    --card-bg: #1e1e2f;
+    --text-white: #ffffff;
+    --text-gray: #a4b0be;
+}
+
+body { background-color: var(--bg-dark); color: var(--text-white); line-height: 1.6; overflow-x: hidden; }
+
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+/* الهيدر الاحترافي */
+header {
+    background: rgba(15, 12, 41, 0.95);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #2d3436;
+}
+
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 24px; font-weight: bold; }
+.logo span { color: var(--primary-color); }
+
+.auth-buttons { display: flex; align-items: center; gap: 15px; }
+
+/* الأزرار */
+.btn { padding: 8px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; transition: 0.3s; cursor: pointer; border: none; }
+.btn-register { background-color: var(--primary-color); color: white; }
+.btn-register:hover { box-shadow: 0 0 15px var(--primary-color); transform: translateY(-2px); }
+
+/* قسم Hero */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(11, 9, 26, 0.8), rgba(11, 9, 26, 0.8)), 
+                url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; text-align: center;
+}
+.hero h1 { font-size: 3rem; margin-bottom: 20px; }
+
+/* بطاقات الألعاب Grid */
+.games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 50px 0; }
+.game-card {
+    background: var(--card-bg); border-radius: 15px; padding: 25px; text-align: center;
+    border: 1px solid #2d3436; transition: 0.3s;
+}
+.game-card:hover { transform: translateY(-10px); border-color: var(--primary-color); }
+.game-img { height: 120px; background: #252538; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; font-size: 50px; color: var(--primary-color); }
+
+/* الألعاب UI */
+.game-ui-box { background: var(--card-bg); padding: 40px; border-radius: 20px; margin-top: 50px; text-align: center; border: 1px solid var(--primary-color); }
+.crash-screen { background: #080814; height: 300px; position: relative; border-bottom: 3px solid var(--primary-color); overflow: hidden; margin: 20px 0; border-left: 3px solid var(--primary-color); }
+
+/* التذييل */
+footer { background: #080814; padding: 60px 0 20px; border-top: 1px solid #2d3436; }
+.footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
